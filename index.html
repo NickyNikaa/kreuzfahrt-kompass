@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kreuzfahrt-Kompass · Ehrliche Guides & Deals für deine nächste Seereise</title>
+<meta name="description" content="Unabhängige Kreuzfahrt-Ratgeber, Schiffsvergleiche und aktuelle Deals. Von jemandem, der die Branche kennt – verständlich erklärt für deine erste oder nächste Kreuzfahrt.">
+<meta property="og:title" content="Kreuzfahrt-Kompass">
+<meta property="og:description" content="Ehrliche Guides & Deals für deine nächste Seereise.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --navy:#0b2545; --deep:#13315c; --teal:#1b7f9e; --sun:#f5a623;
+    --sand:#f7f4ef; --ink:#1a2530; --muted:#5b6b7a; --line:#e3ddd2; --white:#fff;
+    --radius:16px; --shadow:0 8px 30px rgba(11,37,69,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6}
+  a{color:var(--teal);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(247,244,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:1.15rem;letter-spacing:-.3px}
+  .brand .mark{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--teal),var(--navy));display:inline-block;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+  .nav nav a{color:var(--deep);font-weight:600;margin-left:22px;font-size:.95rem}
+  .nav nav a:hover{color:var(--teal)}
+  @media(max-width:640px){.nav nav{display:none}}
+  /* Hero */
+  .hero{background:linear-gradient(160deg,var(--navy),var(--deep) 55%,var(--teal));color:#fff;padding:78px 0 70px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 300px at 80% -10%,rgba(245,166,35,.25),transparent 60%);pointer-events:none}
+  .hero h1{font-size:2.6rem;line-height:1.12;letter-spacing:-1px;max-width:14ch}
+  .hero p{margin-top:18px;font-size:1.15rem;max-width:54ch;color:#dce7f0}
+  .cta{display:inline-block;margin-top:26px;background:var(--sun);color:#3a2a00;font-weight:800;padding:14px 26px;border-radius:999px;box-shadow:var(--shadow);transition:transform .15s}
+  .cta:hover{transform:translateY(-2px)}
+  @media(max-width:640px){.hero h1{font-size:1.9rem}}
+  /* Section */
+  section{padding:62px 0}
+  .eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:800;color:var(--teal)}
+  h2{font-size:1.8rem;color:var(--navy);letter-spacing:-.5px;margin:6px 0 8px}
+  .lead{color:var(--muted);max-width:60ch;margin-bottom:30px}
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .15s}
+  .card:hover{transform:translateY(-4px)}
+  .card .thumb{height:150px;background:linear-gradient(135deg,var(--teal),var(--navy));display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.4rem}
+  .card .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tag{align-self:flex-start;background:#eaf4f8;color:var(--teal);font-weight:700;font-size:.72rem;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+  .card h3{color:var(--navy);font-size:1.15rem;line-height:1.3}
+  .card p{color:var(--muted);font-size:.95rem;flex:1}
+  .card .link{font-weight:700;margin-top:4px}
+  /* Deals */
+  .deal{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);flex-wrap:wrap}
+  .deal .ship{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--sun),#e0791f);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+  .deal .info{flex:1;min-width:180px}
+  .deal .info strong{color:var(--navy);font-size:1.05rem}
+  .deal .info span{display:block;color:var(--muted);font-size:.9rem}
+  .deal .btn{background:var(--navy);color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;font-size:.9rem;white-space:nowrap}
+  .deal .btn:hover{background:var(--teal)}
+  .deals-stack{display:flex;flex-direction:column;gap:14px}
+  /* Disclosure */
+  .disclosure{background:#fbf6ea;border:1px solid #ecdcb6;border-radius:12px;padding:14px 18px;color:#6a5417;font-size:.9rem;display:flex;gap:10px;align-items:flex-start}
+  /* Newsletter */
+  .news{background:var(--navy);color:#fff;border-radius:var(--radius);padding:42px;text-align:center}
+  .news h2{color:#fff}
+  .news form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .news input{padding:13px 16px;border-radius:999px;border:none;min-width:260px;font-size:1rem}
+  .news button{padding:13px 24px;border-radius:999px;border:none;background:var(--sun);color:#3a2a00;font-weight:800;cursor:pointer}
+  .news small{display:block;margin-top:12px;color:#9fb3c9}
+  /* Footer */
+  footer{background:#08192f;color:#9fb3c9;padding:46px 0 30px;font-size:.9rem}
+  footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px;margin-bottom:26px}
+  footer h4{color:#fff;margin-bottom:10px;font-size:.95rem}
+  footer a{color:#9fb3c9;display:block;margin-bottom:6px}
+  footer a:hover{color:#fff}
+  .legal{border-top:1px solid #163055;padding-top:18px;color:#6f8298;line-height:1.7}
+  .placeholder{color:var(--sun);font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="mark"></span> Kreuzfahrt&#8209;Kompass</div>
+    <nav>
+      <a href="#deals">Aktuelle Deals</a>
+      <a href="#guides">Ratgeber</a>
+      <a href="#vergleich">Schiffsvergleich</a>
+      <a href="#newsletter">Newsletter</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Deine nächste Kreuzfahrt — ohne Reue gebucht.</h1>
+    <p>Ehrliche Guides, Schiffsvergleiche und handverlesene Deals von jemandem, der die Branche von innen kennt. Kein Marketing-Sprech, nur das, was du vor der Buchung wirklich wissen musst.</p>
+    <a class="cta" href="#deals">Aktuelle Deals ansehen →</a>
+  </div>
+</div>
+
+<!-- DEALS -->
+<section id="deals">
+  <div class="wrap">
+    <div class="eyebrow">Diese Woche</div>
+    <h2>Handverlesene Kreuzfahrt-Deals</h2>
+    <p class="lead">Wöchentlich automatisch aktualisiert. Jeder Link führt direkt zur offiziellen Buchungsseite des Anbieters.</p>
+
+    <div class="deals-stack">
+      <div class="deal">
+        <div class="ship">🚢</div>
+        <div class="info"><strong>Mein Schiff · Mittelmeer ab Mallorca</strong><span>7 Nächte · Westliches Mittelmeer · Frühbucher-Vorteil</span></div>
+        <!-- AFFILIATE-LINK-SLOT 1 -->
+        <a class="btn" href="#AFFILIATE_LINK_1" rel="sponsored nofollow">Zum Angebot</a>
+      </div>
+      <div class="deal">
+        <div class="ship">⚓</div>
+        <div class="info"><strong>Hapag-Lloyd · Nordland & Fjorde</strong><span>10 Nächte · Premium · inkl. Ausflugspaket</span></div>
+        <!-- AFFILIATE-LINK-SLOT 2 -->
+        <a class="btn" href="#AFFILIATE_LINK_2" rel="sponsored nofollow">Zum Angebot</a>
+      </div>
+      <div class="deal">
+        <div class="ship">🌅</div>
+        <div class="info"><strong>Karibik im Winter · Sonnen-Route</strong><span>14 Nächte · große Suiten · ideal als Auszeit</span></div>
+        <!-- AFFILIATE-LINK-SLOT 3 -->
+        <a class="btn" href="#AFFILIATE_LINK_3" rel="sponsored nofollow">Zum Angebot</a>
+      </div>
+    </div>
+
+    <div class="disclosure" style="margin-top:24px">
+      <span>ℹ️</span>
+      <span><strong>Werbehinweis:</strong> Die mit „Zum Angebot" markierten Links sind Affiliate-Links. Buchst du darüber, erhalten wir eine Provision — für dich ohne Mehrkosten. Das hält diese Seite kostenlos und unabhängig.</span>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section id="guides" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">Ratgeber</div>
+    <h2>Wissen, das dir die erste Buchung leichter macht</h2>
+    <p class="lead">Evergreen-Guides, die unabhängig von Saison und Deal relevant bleiben — und langfristig über Google gefunden werden.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="thumb">🧳</div>
+        <div class="body">
+          <span class="tag">Vorbereitung</span>
+          <h3>Die ultimative Packliste für deine erste Kreuzfahrt</h3>
+          <p>Was wirklich an Bord muss — und was du getrost zu Hause lässt. Inklusive Dresscode-Abenden und Steckdosen-Tipp.</p>
+          <a class="link" href="#guide-packliste">Weiterlesen →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb">⚖️</div>
+        <div class="body">
+          <span class="tag">Entscheidung</span>
+          <h3>Mein Schiff vs. Hapag-Lloyd: Welche passt zu dir?</h3>
+          <p>Premium oder Luxus, Familie oder Ruhe — ein ehrlicher Vergleich der beiden Welten ohne Marketing-Brille.</p>
+          <a class="link" href="#guide-vergleich">Weiterlesen →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb">💶</div>
+        <div class="body">
+          <span class="tag">Geld sparen</span>
+          <h3>Wann Kreuzfahrten am günstigsten sind</h3>
+          <p>Frühbucher vs. Last-Minute, Nebensaison-Tricks und die Frage, wann sich Warten wirklich lohnt.</p>
+          <a class="link" href="#guide-sparen">Weiterlesen →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- VERGLEICH / TRUST -->
+<section id="vergleich">
+  <div class="wrap">
+    <div class="eyebrow">Warum dieser Seite vertrauen?</div>
+    <h2>Aus der Branche, für Reisende</h2>
+    <p class="lead">Diese Seite wird von jemandem betrieben, der Kreuzfahrt-Marketing beruflich macht. Heißt: Wir kennen die Programme, die Schiffe und die Kleingedruckten — und erklären es in normaler Sprache.</p>
+    <div class="grid">
+      <div class="card"><div class="body"><span class="tag">Unabhängig</span><h3>Empfehlungen, keine Werbeflächen</h3><p>Wir verlinken, was wir auch Freunden empfehlen würden — gekennzeichnet und transparent.</p></div></div>
+      <div class="card"><div class="body"><span class="tag">Aktuell</span><h3>Wöchentlich frische Deals</h3><p>Ein automatisierter Prozess hält Angebote und Guides auf dem neuesten Stand.</p></div></div>
+      <div class="card"><div class="body"><span class="tag">Kostenlos</span><h3>Für dich immer gratis</h3><p>Finanziert über Affiliate-Provisionen — du zahlst keinen Cent mehr.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="wrap">
+    <div class="news">
+      <div class="eyebrow" style="color:var(--sun)">Deck 7</div>
+      <h2>Die besten Deals jeden Freitag ins Postfach</h2>
+      <p style="color:#cdd9e6;max-width:48ch;margin:8px auto 0">Ein kurzer Newsletter mit den lohnendsten Angeboten der Woche. Kein Spam, jederzeit abbestellbar.</p>
+      <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Fast geschafft – bitte Anbieter verbinden';">
+        <input type="email" placeholder="deine@email.de" required>
+        <button type="submit">Anmelden</button>
+      </form>
+      <small>Formular ist ein Platzhalter — verbinde es mit deinem E-Mail-Tool (z.&nbsp;B. Brevo).</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Kreuzfahrt-Kompass</h4>
+        <p style="color:#7f93a8">Ehrliche Guides & Deals für deine nächste Seereise.</p>
+      </div>
+      <div>
+        <h4>Ratgeber</h4>
+        <a href="#guides">Packliste</a>
+        <a href="#guides">Schiffsvergleich</a>
+        <a href="#guides">Spar-Tipps</a>
+      </div>
+      <div>
+        <h4>Rechtliches</h4>
+        <a href="#impressum">Impressum</a>
+        <a href="#datenschutz">Datenschutz</a>
+        <a href="#deals">Werbekennzeichnung</a>
+      </div>
+    </div>
+    <div class="legal">
+      <p id="impressum"><strong style="color:#fff">Impressum:</strong> <span class="placeholder">[Dein Name]</span>, <span class="placeholder">[Straße, PLZ Ort]</span> · E-Mail: <span class="placeholder">[kontakt@deine-domain.de]</span> — bitte vor dem Livegang ausfüllen (in Deutschland Pflicht).</p>
+      <p id="datenschutz" style="margin-top:10px"><strong style="color:#fff">Datenschutz:</strong> <span class="placeholder">[Datenschutzerklärung einfügen]</span> — Hinweis auf Affiliate-Cookies & ggf. Newsletter-Tool ergänzen.</p>
+      <p style="margin-top:14px">© <script>document.write(new Date().getFullYear())</script> Kreuzfahrt-Kompass. Affiliate-Links sind mit „sponsored" gekennzeichnet.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
